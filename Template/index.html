@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <meta name="description" content="RouteBasket is a campus-focused multi-restaurant ordering concept that coordinates pickups into one delivery journey to a shared destination." />
+  <meta property="og:title" content="RouteBasket — Different cravings. One delivery journey." />
+  <meta property="og:description" content="Explore a coordinated multi-restaurant food delivery prototype built at IIT Patna." />
+  <meta property="og:type" content="website" />
+  <title>RouteBasket — Different cravings. One delivery journey.</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --ink-soft: #52606d;
+      --muted: #77828c;
+      --paper: #f7f8f6;
+      --white: #ffffff;
+      --line: #e7e9e7;
+      --orange: #ff7a1a;
+      --orange-dark: #e9650b;
+      --orange-pale: #fff0e5;
+      --green: #18845b;
+      --green-pale: #e8f5ef;
+      --navy: #101820;
+      --navy-2: #172532;
+      --shadow: 0 24px 70px rgba(18, 31, 43, .12);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(255, 122, 26, .42);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--orange-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 5px;
+    }
+
+    .section {
+      padding: 108px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 46px;
+    }
+
+    .section-heading h2 {
+      margin: 15px 0 14px;
+      font-size: clamp(34px, 4.5vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      font-weight: 780;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 650px;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 248, 246, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(231, 233, 231, .85);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 850;
+      letter-spacing: -.045em;
+      font-size: 21px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      background: var(--orange);
+      box-shadow: 0 7px 18px rgba(255, 122, 26, .25);
+    }
+
+    .brand-mark svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #596571;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Buttons */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 760;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--orange);
+      box-shadow: 0 10px 24px rgba(255, 122, 26, .22);
+    }
+
+    .button-primary:hover {
+      background: var(--orange-dark);
+      box-shadow: 0 14px 28px rgba(255, 122, 26, .28);
+    }
+
+    .button-secondary {
+      color: var(--ink);
+      background: white;
+      border-color: #e2e5e2;
+    }
+
+    .button-secondary:hover {
+      border-color: #cbd2ce;
+      box-shadow: 0 8px 20px rgba(18,31,43,.06);
+    }
+
+    .button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 78px 0 76px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      right: -220px;
+      top: -330px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .hero .eyebrow {
+      color: #ffad70;
+    }
+
+    .hero h1 {
+      max-width: 670px;
+      margin: 22px 0 22px;
+      font-size: clamp(46px, 6.5vw, 76px);
+      line-height: .99;
+      letter-spacing: -.067em;
+      font-weight: 820;
+    }
+
+    .hero h1 span {
+      color: #ff984f;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      color: #bec8d0;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+
+    .hero .button-secondary {
+      color: white;
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.16);
+    }
+
+    .hero .button-secondary:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    .hero-note {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 28px;
+      color: #93a1ad;
+      font-size: 11px;
+      letter-spacing: .035em;
+    }
+
+    .hero-note span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #56c998;
+      box-shadow: 0 0 0 5px rgba(86,201,152,.12);
+    }
+
+    /* Hero application visual */
+
+    .product-window {
+      position: relative;
+      max-width: 520px;
+      margin-left: auto;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 25px;
+      background: rgba(255,255,255,.075);
+      box-shadow: 0 35px 90px rgba(0,0,0,.28);
+      backdrop-filter: blur(12px);
+      transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+    }
+
+    .window-inner {
+      overflow: hidden;
+      border-radius: 16px;
+      background: #f7f8f6;
+      color: var(--ink);
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 17px;
+      background: white;
+      border-bottom: 1px solid #edf0ed;
+    }
+
+    .window-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .window-brand i {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: white;
+      font-style: normal;
+    }
+
+    .window-pill {
+      color: #687581;
+      font-size: 9px;
+      font-weight: 700;
+      background: #f2f4f2;
+      padding: 7px 9px;
+      border-radius: 30px;
+    }
+
+    .window-body {
+      padding: 17px;
+    }
+
+    .window-greeting {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .window-greeting strong {
+      display: block;
+      font-size: 17px;
+      letter-spacing: -.04em;
+    }
+
+    .window-greeting small {
+      display: block;
+      margin-top: 5px;
+      color: #78838c;
+      font-size: 9px;
+    }
+
+    .destination-chip {
+      background: var(--orange-pale);
+      color: #a84d0b;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 9px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .mini-map {
+      position: relative;
+      height: 214px;
+      overflow: hidden;
+      margin-top: 17px;
+      border-radius: 13px;
+      background: #edf1ef;
+    }
+
+    .mini-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      display: flex;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.94);
+      font-size: 8px;
+      font-weight: 700;
+      color: #53616a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 4px;
+      border-radius: 50%;
+      background: var(--orange);
+      vertical-align: 1px;
+    }
+
+    .legend-dot.green {
+      background: var(--green);
+    }
+
+    .window-order {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 2px 1px;
+    }
+
+    .order-stops {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stop-icon {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: white;
+      font-size: 14px;
+    }
+
+    .stop-line {
+      width: 16px;
+      height: 1px;
+      background: #cbd3ce;
+    }
+
+    .order-summary strong {
+      display: block;
+      font-size: 11px;
+    }
+
+    .order-summary small {
+      display: block;
+      color: #818b92;
+      font-size: 8px;
+      margin-top: 3px;
+    }
+
+    .order-price {
+      text-align: right;
+      font-weight: 850;
+      font-size: 15px;
+    }
+
+    .order-price small {
+      display: block;
+      margin-top: 3px;
+      color: var(--green);
+      font-size: 8px;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      padding: 11px 13px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 13px;
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 15px 35px rgba(0,0,0,.18);
+    }
+
+    .floating-tag b {
+      display: block;
+      font-size: 10px;
+    }
+
+    .floating-tag small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .floating-tag.top {
+      top: 55px;
+      right: -27px;
+    }
+
+    .floating-tag.bottom {
+      bottom: 42px;
+      left: -35px;
+    }
+
+    .floating-tag .tag-mark {
+      color: var(--green);
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    /* Key concept strip */
+
+    .thesis-strip {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .thesis-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 25px 27px;
+      border-right: 1px solid var(--line);
+    }
+
+    .thesis-item:first-child {
+      padding-left: 0;
+    }
+
+    .thesis-item:last-child {
+      border-right: 0;
+    }
+
+    .thesis-icon {
+      display: grid;
+      place-items: center;
+      width: 39px;
+      height: 39px;
+      flex: 0 0 auto;
+      color: var(--orange-dark);
+      background: var(--orange-pale);
+      border-radius: 12px;
+    }
+
+    .thesis-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .thesis-item strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .thesis-item small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* Problem section */
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .problem-copy h2 {
+      margin: 15px 0 19px;
+      font-size: clamp(34px, 4.3vw, 51px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+
+    .problem-copy p {
+      color: var(--ink-soft);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .problem-quote {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--orange);
+      background: white;
+      border-radius: 0 13px 13px 0;
+      color: #394652;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .pain-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .pain-card {
+      min-height: 160px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+    }
+
+    .pain-card:nth-child(2) {
+      transform: translateY(19px);
+    }
+
+    .pain-card:nth-child(3) {
+      transform: translateY(-5px);
+    }
+
+    .pain-icon {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 11px;
+      background: #fff2e9;
+      color: var(--orange-dark);
+      font-size: 17px;
+    }
+
+    .pain-card h3 {
+      margin: 18px 0 7px;
+      font-size: 14px;
+      letter-spacing: -.02em;
+    }
+
+    .pain-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    /* How it works */
+
+    .how-section {
+      background: #fff;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 25px 23px 26px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: #fff;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-card h3 {
+      margin: 27px 0 9px;
+      font-size: 16px;
+      letter-spacing: -.035em;
+    }
+
+    .step-card p {
+      min-height: 68px;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .step-arrow {
+      position: absolute;
+      top: 31px;
+      right: 22px;
+      color: #c3cbc6;
+      font-size: 18px;
+    }
+
+    /* Route intelligence */
+
+    .intel-section {
+      background: var(--navy);
+      color: white;
+      overflow: hidden;
+    }
+
+    .intel-section .eyebrow {
+      color: #ffad70;
+    }
+
+    .intel-section .section-heading p {
+      color: #b7c2cb;
+    }
+
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .route-visual {
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 23px;
+      background: rgba(255,255,255,.055);
+    }
+
+    .route-visual svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .route-visual-caption {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+      padding: 13px 5px 1px;
+      color: #c2ccd3;
+      font-size: 10px;
+    }
+
+    .route-visual-caption span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .route-visual-caption i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .route-visual-caption i.green {
+      background: #56c998;
+    }
+
+    .intel-steps {
+      display: grid;
+      gap: 0;
+    }
+
+    .intel-step {
+      display: grid;
+      grid-template-columns: 39px 1fr;
+      gap: 15px;
+      padding: 17px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .intel-step:last-child {
+      border-bottom: 0;
+    }
+
+    .intel-step-num {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+      color: #ffac70;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .intel-step h3 {
+      margin: 1px 0 6px;
+      font-size: 14px;
+    }
+
+    .intel-step p {
+      margin: 0;
+      color: #aebbc5;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .threshold {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      color: #ffd2b3;
+      background: rgba(255,122,26,.13);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .technical-note {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,173,112,.24);
+      border-radius: 12px;
+      color: #c3cdd4;
+      background: rgba(255,122,26,.07);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .technical-note strong {
+      color: #ffbc8c;
+    }
+
+    /* Features */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: white;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(18,31,43,.07);
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      color: var(--orange-dark);
+      background: var(--orange-pale);
+    }
+
+    .feature-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .feature-card h3 {
+      margin: 19px 0 8px;
+      font-size: 15px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .feature-status {
+      display: inline-flex;
+      margin-top: 17px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--green-pale);
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .feature-status.simulated {
+      background: #fff3df;
+      color: #9c6414;
+    }
+
+    /* Pricing calculator */
+
+    .pricing-section {
+      background: #f0f3f0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr .88fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .pricing-copy h2 {
+      margin: 15px 0 15px;
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
+    .pricing-copy > p {
+      max-width: 510px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .fee-formula {
+      display: inline-block;
+      margin: 20px 0;
+      padding: 13px 16px;
+      border: 1px solid #e7d5c8;
+      border-radius: 11px;
+      background: white;
+      color: #8c410b;
+      font: 750 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .pricing-caveat {
+      max-width: 500px;
+      color: #77828c;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .calculator {
+      padding: 27px;
+      border: 1px solid #e4e9e5;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 18px 48px rgba(18,31,43,.07);
+    }
+
+    .calculator-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .calculator-head h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -.03em;
+    }
+
+    .demo-label {
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: #fff1e5;
+      color: #a84d0b;
+      font-size: 9px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .control-group {
+      margin: 19px 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #53616d;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .control-value {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+
+    .range-ends {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      color: #9aa3a9;
+      font-size: 9px;
+    }
+
+    .bill-lines {
+      margin-top: 23px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 11px 0;
+      color: #66727c;
+      font-size: 12px;
+    }
+
+    .bill-line strong {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-top: 19px;
+      padding-top: 17px;
+      border-top: 1px dashed #dce2dd;
+    }
+
+    .bill-total span {
+      color: #66727c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bill-total strong {
+      color: var(--ink);
+      font-size: 28px;
+      letter-spacing: -.05em;
+    }
+
+    .savings-note {
+      margin-top: 17px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background: var(--green-pale);
+      color: #256b50;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    /* Pilot */
+
+    .pilot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .pilot-card {
+      padding: 29px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+    }
+
+    .pilot-card.dark {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .pilot-card h3 {
+      margin: 0 0 11px;
+      font-size: 18px;
+      letter-spacing: -.035em;
+    }
+
+    .pilot-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .pilot-card.dark p {
+      color: #bac5cd;
+    }
+
+    .metric-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 24px;
+    }
+
+    .metric-list div {
+      padding-top: 13px;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .metric-list b {
+      display: block;
+      color: #ffab70;
+      font-size: 17px;
+      letter-spacing: -.04em;
+    }
+
+    .metric-list small {
+      display: block;
+      margin-top: 4px;
+      color: #aebbc5;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .pilot-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .pilot-list div {
+      display: flex;
+      gap: 10px;
+      color: #596771;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .pilot-list i {
+      display: grid;
+      place-items: center;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green-pale);
+      color: var(--green);
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    /* Technology and scope */
+
+    .build-section {
+      padding-top: 15px;
+    }
+
+    .build-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+    }
+
+    .build-half {
+      padding: 30px;
+    }
+
+    .build-half + .build-half {
+      border-left: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+
+    .build-half h3 {
+      margin: 0 0 17px;
+      font-size: 15px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tags span {
+      padding: 8px 10px;
+      border: 1px solid #e7ebe7;
+      border-radius: 8px;
+      color: #53616c;
+      background: white;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .build-half ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-left: 17px;
+      color: #65717b;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    /* CTA and footer */
+
+    .cta-section {
+      padding: 76px 0;
+      background: var(--orange);
+      color: white;
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .cta-inner h2 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+
+    .cta-inner p {
+      margin: 11px 0 0;
+      color: rgba(255,255,255,.83);
+      font-size: 13px;
+    }
+
+    .cta-section .button {
+      flex: 0 0 auto;
+      color: var(--ink);
+      background: white;
+      box-shadow: 0 9px 22px rgba(111,51,11,.15);
+    }
+
+    .site-footer {
+      padding: 30px 0;
+      background: var(--navy);
+      color: #aab6bf;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      color: white;
+    }
+
+    .footer-copy {
+      margin-top: 7px;
+      color: #85939e;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #c3ccd2;
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .footer-links a:hover {
+      color: #ffad70;
+    }
+
+    .footer-disclaimer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: #82919c;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 980px) {
+      .nav-links {
+        gap: 17px;
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .product-window {
+        transform: none;
+      }
+
+      .floating-tag.top {
+        right: -12px;
+      }
+
+      .floating-tag.bottom {
+        left: -12px;
+      }
+
+      .problem-grid {
+        gap: 38px;
+      }
+
+      .intel-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 36px, var(--container));
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-actions > .button {
+        display: none;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        padding: 13px 22px 20px;
+        background: rgba(247,248,246,.98);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .nav-links a {
+        padding: 13px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links a:last-child {
+        border-bottom: 0;
+      }
+
+      .hero {
+        padding: 62px 0 56px;
+      }
+
+      .hero-grid,
+      .problem-grid,
+      .intel-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 55px;
+      }
+
+      .hero h1 {
+        max-width: 600px;
+      }
+
+      .product-window {
+        width: min(100%, 520px);
+        margin: 0 auto;
+      }
+
+      .floating-tag.top {
+        right: -7px;
+      }
+
+      .floating-tag.bottom {
+        left: -7px;
+      }
+
+      .thesis-grid {
+        grid-template-columns: 1fr;
+        padding: 10px 0;
+      }
+
+      .thesis-item,
+      .thesis-item:first-child {
+        padding: 14px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .thesis-item:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .problem-grid {
+        gap: 35px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .step-card p {
+        min-height: auto;
+      }
+
+      .intel-grid {
+        gap: 35px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pricing-grid {
+        gap: 30px;
+      }
+
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: calc(100% - 30px);
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-buttons .button {
+        width: 100%;
+      }
+
+      .product-window {
+        padding: 8px;
+        border-radius: 19px;
+      }
+
+      .window-body {
+        padding: 12px;
+      }
+
+      .mini-map {
+        height: 180px;
+      }
+
+      .floating-tag {
+        padding: 8px 10px;
+      }
+
+      .floating-tag.top {
+        top: 35px;
+      }
+
+      .floating-tag.bottom {
+        bottom: 30px;
+      }
+
+      .pain-stack,
+      .steps-grid,
+      .feature-grid,
+      .pilot-grid,
+      .build-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .pain-card:nth-child(2),
+      .pain-card:nth-child(3) {
+        transform: none;
+      }
+
+      .pain-card {
+        min-height: 135px;
+      }
+
+      .section-heading {
+        margin-bottom: 31px;
+      }
+
+      .calculator {
+        padding: 21px;
+      }
+
+      .build-half + .build-half {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .metric-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-links {
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="site-header">
+    <div class="container nav">
+
+      <a class="brand" href="#top" aria-label="RouteBasket home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16l-1.5 9h-13L4 7Z"/>
+            <path d="M8 7a4 4 0 0 1 8 0M8 20h.01M16 20h.01"/>
+            <path d="M7 11h10"/>
+          </svg>
+        </span>
+        RouteBasket
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#challenge">The challenge</a>
+        <a href="#journey">How it works</a>
+        <a href="#intelligence">Route intelligence</a>
+        <a href="#economics">Pricing model</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="button button-primary" href="https://routebasket-g3k5mvlsuaig3vzsn6rrb9.streamlit.app/" target="_blank" rel="noopener noreferrer">
+          Open prototype
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <span class="eyebrow">A campus-first delivery concept · IIT Patna</span>
+
+          <h1>
+            Different cravings.<br />
+            <span>One delivery</span> journey.
+          </h1>
+
+          <p class="hero-copy">
+            RouteBasket explores a simpler way to order from multiple restaurants that share one destination — bringing separate food choices together through a coordinated pickup journey.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="button button-primary" href="https://routebasket-g3k5mvlsuaig3vzsn6rrb9.streamlit.app/" target="_blank" rel="noopener noreferrer">
+              Explore the working demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <a class="button button-secondary" href="#journey">
+              See how it works
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span></span>
+            Functional demonstration · Sample data · No real orders or payments
+          </div>
+        </div>
+
+        <!-- PRODUCT PREVIEW -->
+
+        <div class="product-window" aria-label="Illustrative RouteBasket app interface preview">
+          <div class="window-inner">
+
+            <div class="window-top">
+              <div class="window-brand">
+                <i>R</i>
+                RouteBasket
+              </div>
+              <div class="window-pill">DELIVER TO · IIT PATNA</div>
+            </div>
+
+            <div class="window-body">
+
+              <div class="window-greeting">
+                <div>
+                  <strong>Your cravings, together.</strong>
+                  <small>Choose from different kitchens in one basket.</small>
+                </div>
+                <div class="destination-chip">⌖ Hostel point</div>
+              </div>
+
+              <div class="mini-map">
+
+                <svg viewBox="0 0 470 214" role="img" aria-label="Illustrative route connecting three restaurant stops to a campus destination">
+
+                  <defs>
+                    <pattern id="gridPattern" width="27" height="27" patternUnits="userSpaceOnUse">
+                      <path d="M27 0H0V27" fill="none" stroke="#dce4df" stroke-width="1"/>
+                    </pattern>
+
+                    <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#52635a" flood-opacity=".2"/>
+                    </filter>
+                  </defs>
+
+                  <rect width="470" height="214" fill="#edf2ee"/>
+                  <rect width="470" height="214" fill="url(#gridPattern)"/>
+
+                  <path d="M-10 167 C70 135 75 55 154 60 S245 150 300 113 S380 28 490 42"
+                    fill="none" stroke="#d4ded8" stroke-width="13"/>
+
+                  <path d="M38 15 L95 56 L130 38 L205 85 L250 53 L320 92 L420 73"
+                    fill="none" stroke="#fff" stroke-width="7" opacity=".9"/>
+
+                  <path d="M15 188 L110 142 L182 167 L257 123 L335 158 L454 119"
+                    fill="none" stroke="#fff" stroke-width="6" opacity=".9"/>
+
+                  <path d="M90 35 C128 57 155 81 207 93 S300 119 362 172"
+                    fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/>
+
+                  <path d="M90 35 C128 57 155 81 207 93 S300 119 362 172"
+                    fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+
+                  <g filter="url(#pinShadow)">
+                    <circle cx="90" cy="35" r="13" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
+                    <text x="90" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">1</text>
+                  </g>
+
+                  <g filter="url(#pinShadow)">
+                    <circle cx="207" cy="93" r="13" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
+                    <text x="207" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2</text>
+                  </g>
+
+                  <g filter="url(#pinShadow)">
+                    <circle cx="280" cy="132" r="13" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
+                    <text x="280" y="136" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">3</text>
+                  </g>
+
+                  <g filter="url(#pinShadow)">
+                    <circle cx="362" cy="172" r="14" fill="#18845b" stroke="#fff" stroke-width="3"/>
+                    <path d="M355 172h14M362 165v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+
+                  <g fill="#64766d" font-size="8" font-weight="700">
+                    <text x="20" y="25">PIZZA CORNER</text>
+                    <text x="220" y="76">BURGER JUNCTION</text>
+                    <text x="295" y="115">THE CHAI HOUSE</text>
+                    <text x="375" y="190">CAMPUS</text>
+                  </g>
+
+                  <g fill="#c7d2cb">
+                    <rect x="33" y="80" width="38" height="18" rx="4"/>
+                    <rect x="132" y="17" width="48" height="17" rx="4"/>
+                    <rect x="355" y="30" width="47" height="20" rx="4"/>
+                    <rect x="150" y="138" width="38" height="14" rx="4"/>
+                    <rect x="401" y="145" width="28" height="18" rx="4"/>
+                  </g>
+
+                </svg>
+
+                <div class="map-legend">
+                  <span><i class="legend-dot"></i>Pickup stops</span>
+                  <span><i class="legend-dot green"></i>Shared destination</span>
+                </div>
+
+              </div>
+
+              <div class="window-order">
+                <div>
+                  <div class="order-stops">
+                    <span class="stop-icon">🍕</span>
+                    <span class="stop-line"></span>
+                    <span class="stop-icon">🍔</span>
+                    <span class="stop-line"></span>
+                    <span class="stop-icon">☕</span>
+                  </div>
+
+                  <div class="order-summary">
+                    <strong>3 restaurants · 1 basket</strong>
+                    <small>One coordinated collection concept</small>
+                  </div>
+                </div>
+
+                <div class="order-price">
+                  ₹53
+                  <small>Illustrative delivery fee</small>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="floating-tag top">
+            <b><span class="tag-mark">●</span>Pickup sequence planned</b>
+            <small>Location-aware demo logic</small>
+          </div>
+
+          <div class="floating-tag bottom">
+            <b>One shared destination</b>
+            <small>Multiple food preferences</small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KEY VALUE PROPOSITION -->
+
+    <section class="thesis-strip" aria-label="RouteBasket concept highlights">
+      <div class="container thesis-grid">
+
+        <div class="thesis-item">
+          <span class="thesis-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 5h7v7H4zM13 12h7v7h-7zM13 5h7v5h-7zM4 14h7v5H4z"/>
+            </svg>
+          </span>
+          <div>
+            <strong>One combined basket</strong>
+            <small>Items selected across restaurants</small>
+          </div>
+        </div>
+
+        <div class="thesis-item">
+          <span class="thesis-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 18c4-10 7-12 10-7s4 5 6-5"/>
+              <circle cx="4" cy="18" r="2"/>
+              <circle cx="20" cy="6" r="2"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Coordinated pickup journey</strong>
+            <small>A proposed multi-stop collection flow</small>
+          </div>
+        </div>
+
+        <div class="thesis-item">
+          <span class="thesis-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3v18M3 12h18"/>
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m8 12 2.5 2.5L16 9"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Transparent fee concept</strong>
+            <small>Base, stop and detour components</small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+
+    <section class="section" id="challenge">
+      <div class="container problem-grid">
+
+        <div class="problem-copy">
+          <span class="eyebrow">The opportunity</span>
+
+          <h2>Different food choices. The same final destination.</h2>
+
+          <p>
+            Students sharing a hostel, residence or campus destination may want food from different restaurants during the same meal. Separate ordering can mean separate baskets, delivery journeys, fees and arrival times.
+          </p>
+
+          <div class="problem-quote">
+            What if compatible restaurant orders could be coordinated into one collection journey?
+          </div>
+        </div>
+
+        <div class="pain-stack">
+
+          <article class="pain-card">
+            <span class="pain-icon">₹</span>
+            <h3>Repeated delivery fees</h3>
+            <p>Multiple separate orders can create multiple delivery charges for one shared destination.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-icon">⏱</span>
+            <h3>Different arrival times</h3>
+            <p>One order may arrive well before the others, making a shared meal harder to coordinate.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-icon">🛵</span>
+            <h3>Independent journeys</h3>
+            <p>Separate orders may result in multiple delivery trips towards the same campus location.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-icon">🧺</span>
+            <h3>Fragmented ordering</h3>
+            <p>Customers manage multiple restaurant orders instead of one combined ordering experience.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER JOURNEY -->
+
+    <section class="section how-section" id="journey">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">The RouteBasket experience</span>
+          <h2>One journey, from craving to collection.</h2>
+          <p>
+            The prototype brings the central concept to life through a customer-facing ordering flow and a simulated multi-stop delivery journey.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <span class="step-arrow">↗</span>
+            <h3>Discover</h3>
+            <p>Browse restaurant options, search menus and filter by cuisine.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <span class="step-arrow">↗</span>
+            <h3>Combine</h3>
+            <p>Add products from different restaurants into one shared basket.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <span class="step-arrow">↗</span>
+            <h3>Coordinate</h3>
+            <p>Review the planned pickup sequence and illustrative delivery-fee breakdown.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">04</span>
+            <h3>Track</h3>
+            <p>Follow a simulated rider journey, restaurant stops and preparation timeline.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE INTELLIGENCE -->
+
+    <section class="section intel-section" id="intelligence">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">The operational concept</span>
+          <h2>Route intelligence starts with the shared destination.</h2>
+          <p>
+            RouteBasket uses selected restaurant locations to form a demonstrative collection sequence and estimate the extra distance associated with off-route stops.
+          </p>
+        </div>
+
+        <div class="intel-grid">
+
+          <div class="route-visual">
+
+            <svg viewBox="0 0 570 390" role="img" aria-label="Schematic route illustration with three pickup stops and a campus destination">
+
+              <defs>
+                <pattern id="darkGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M32 0H0V32" fill="none" stroke="#334450" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <rect width="570" height="390" rx="16" fill="#1a2a36"/>
+              <rect width="570" height="390" rx="16" fill="url(#darkGrid)"/>
+
+              <path d="M45 82 C115 60 145 100 205 130 S300 185 382 228 S460 275 520 315"
+                fill="none" stroke="#344a58" stroke-width="18" stroke-linecap="round"/>
+
+              <path d="M68 322 C130 260 145 210 210 208 S350 120 470 65"
+                fill="none" stroke="#2a3d49" stroke-width="10" stroke-linecap="round"/>
+
+              <path d="M95 70 C160 101 205 130 268 171 S370 244 470 316"
+                fill="none" stroke="#ff8b3d" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9"/>
+
+              <path d="M95 70 C160 101 205 130 268 171 S370 244 470 316"
+                fill="none" stroke="#ffd0ad" stroke-width="1.3" opacity=".8"/>
+
+              <path d="M268 171 Q309 125 349 205"
+                fill="none" stroke="#e7b15f" stroke-width="3" stroke-dasharray="5 7"/>
+
+              <g>
+                <circle cx="95" cy="70" r="18" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
+                <text x="95" y="75" font-size="13" text-anchor="middle" fill="#fff" font-weight="800">1</text>
+              </g>
+
+              <g>
+                <circle cx="268" cy="171" r="18" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
+                <text x="268" y="176" font-size="13" text-anchor="middle" fill="#fff" font-weight="800">2</text>
+              </g>
+
+              <g>
+                <circle cx="349" cy="205" r="18" fill="#d89b43" stroke="#fff" stroke-width="3"/>
+                <text x="349" y="210" font-size="13" text-anchor="middle" fill="#fff" font-weight="800">3</text>
+              </g>
+
+              <g>
+                <circle cx="470" cy="316" r="20" fill="#18845b" stroke="#fff" stroke-width="3"/>
+                <path d="M460 316h20M470 306v20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <g fill="#f2f5f4" font-size="11" font-weight="700">
+                <text x="43" y="39">START · FARTHEST PICKUP</text>
+                <text x="284" y="145">ON-ROUTE STOP</text>
+                <text x="367" y="195">OFF-ROUTE STOP</text>
+                <text x="400" y="351">SHARED DESTINATION</text>
+              </g>
+
+              <g fill="#90a2ad" font-size="9">
+                <text x="43" y="55">Restaurant A</text>
+                <text x="284" y="159">Restaurant B</text>
+                <text x="367" y="209">Restaurant C</text>
+                <text x="400" y="365">Campus / hostel</text>
+              </g>
+
+              <g transform="translate(26 345)">
+                <rect width="168" height="27" rx="7" fill="#263b49"/>
+                <circle cx="13" cy="13.5" r="4" fill="#ff7a1a"/>
+                <text x="24" y="17" fill="#dce5e9" font-size="9" font-weight="650">Schematic — not to scale</text>
+              </g>
+
+            </svg>
+
+            <div class="route-visual-caption">
+              <span><i></i>Restaurant pickup</span>
+              <span><i class="green"></i>Customer destination</span>
+              <span><i style="background:#d89b43"></i>Potential detour</span>
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="intel-steps">
+
+              <article class="intel-step">
+                <span class="intel-step-num">01</span>
+                <div>
+                  <h3>Choose the starting point</h3>
+                  <p>The current logic selects the selected restaurant with the greatest configured distance from the destination as the first stop.</p>
+                </div>
+              </article>
+
+              <article class="intel-step">
+                <span class="intel-step-num">02</span>
+                <div>
+                  <h3>Build a reference line</h3>
+                  <p>A straight reference line connects the starting restaurant and the shared destination.</p>
+                </div>
+              </article>
+
+              <article class="intel-step">
+                <span class="intel-step-num">03</span>
+                <div>
+                  <h3>Classify selected restaurants</h3>
+                  <p>Remaining restaurants are evaluated by perpendicular distance from the reference line.</p>
+                  <span class="threshold">Prototype threshold: 0.35 km</span>
+                </div>
+              </article>
+
+              <article class="intel-step">
+                <span class="intel-step-num">04</span>
+                <div>
+                  <h3>Estimate additional distance</h3>
+                  <p>The route with all selected stops is compared with the route excluding off-route stops. A positive difference is treated as detour distance.</p>
+                </div>
+              </article>
+
+            </div>
+
+            <div class="technical-note">
+              <strong>Prototype boundary:</strong> restaurant coordinates and route distances are illustrative. The current implementation uses straight-line calculations, not road-network routing, live traffic or navigation. The sequence is a demonstration heuristic, not a guarantee of the shortest or fastest route.
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTOTYPE CAPABILITIES -->
+
+    <section class="section" id="capabilities">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Inside the prototype</span>
+          <h2>Designed around the end-to-end experience.</h2>
+          <p>
+            The current demonstration focuses on the customer flow and illustrates how the wider restaurant and delivery ecosystem could connect in a future version.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <path d="m16 16 5 5M8 10h5M10.5 7.5v5"/>
+              </svg>
+            </span>
+            <h3>Restaurant discovery</h3>
+            <p>Search restaurants and food items, filter by cuisine and explore menu categories.</p>
+            <span class="feature-status">Implemented in demo</span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 7h16l-1.5 12h-13L4 7Z"/>
+                <path d="M9 7a3 3 0 0 1 6 0"/>
+              </svg>
+            </span>
+            <h3>Multi-restaurant basket</h3>
+            <p>Keep products from different restaurants together and adjust quantities in one cart.</p>
+            <span class="feature-status">Implemented in demo</span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 18h18M5 18l2-8h10l2 8M9 10V6h6v4M12 6V3"/>
+              </svg>
+            </span>
+            <h3>Fee breakdown</h3>
+            <p>Display the proposed base charge, additional-stop charge and calculated detour charge.</p>
+            <span class="feature-status">Illustrative model</span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 17c5-11 7-11 10-5s5 5 8-5"/>
+                <circle cx="3" cy="17" r="2"/>
+                <circle cx="21" cy="7" r="2"/>
+              </svg>
+            </span>
+            <h3>Route visualisation</h3>
+            <p>Show the planned collection sequence, restaurant markers and destination on a map.</p>
+            <span class="feature-status simulated">Illustrative map</span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            <h3>Preparation timeline</h3>
+            <p>Use estimated product preparation times to demonstrate scheduled, preparing and ready states.</p>
+            <span class="feature-status simulated">Simulated timeline</span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 18a8 8 0 1 1 14 0"/>
+                <path d="M12 13l4-4M7 18h10"/>
+                <circle cx="12" cy="13" r="1"/>
+              </svg>
+            </span>
+            <h3>Delivery progress</h3>
+            <p>Demonstrate rider movement and estimated time remaining through an auto-refreshed simulation.</p>
+            <span class="feature-status simulated">Simulated tracking</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING MODEL -->
+
+    <section class="section pricing-section" id="economics">
+      <div class="container pricing-grid">
+
+        <div class="pricing-copy">
+          <span class="eyebrow">The proposed economics</span>
+
+          <h2>Make every extra stop visible.</h2>
+
+          <p>
+            RouteBasket explores a transparent delivery-fee structure that recognises the base journey, additional restaurant collections and the distance created by detours.
+          </p>
+
+          <div class="fee-formula">
+            Fee = ₹25 + ₹8 × (N − 1) + ₹10 × D
+          </div>
+
+          <p class="pricing-caveat">
+            N = number of restaurant stops. D = estimated additional detour distance in kilometres. These are prototype assumptions for concept demonstration, not actual Swiggy prices, delivery costs or rider payouts.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE CALCULATOR -->
+
+        <div class="calculator" aria-label="Illustrative RouteBasket delivery fee calculator">
+
+          <div class="calculator-head">
+            <h3>Try the fee model</h3>
+            <span class="demo-label">Illustrative only</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="stopsRange">
+              <span>Restaurant stops</span>
+              <span class="control-value" id="stopsValue">3 stops</span>
+            </label>
+
+            <input id="stopsRange" type="range" min="1" max="5" step="1" value="3"/>
+
+            <div class="range-ends">
+              <span>1 restaurant</span>
+              <span>5 restaurants</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="detourRange">
+              <span>Additional detour distance</span>
+              <span class="control-value" id="detourValue">1.2 km</span>
+            </label>
+
+            <input id="detourRange" type="range" min="0" max="5" step="0.1" value="1.2"/>
+
+            <div class="range-ends">
+              <span>0 km</span>
+              <span>5 km</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="subtotalRange">
+              <span>Food subtotal</span>
+              <span class="control-value" id="subtotalValue">₹500</span>
+            </label>
+
+            <input id="subtotalRange" type="range" min="100" max="2000" step="50" value="500"/>
+
+            <div class="range-ends">
+              <span>₹100</span>
+              <span>₹2,000</span>
+            </div>
+          </div>
+
+          <div class="bill-lines">
+            <div class="bill-line">
+              <span>Base delivery fee</span>
+              <strong id="baseFee">₹25.00</strong>
+            </div>
+
+            <div class="bill-line">
+              <span>Additional stop fee</span>
+              <strong id="stopFee">₹16.00</strong>
+            </div>
+
+            <div class="bill-line">
+              <span>Detour charge</span>
+              <strong id="detourFee">₹12.00</strong>
+            </div>
+
+            <div class="bill-line">
+              <span>Food subtotal</span>
+              <strong id="foodSubtotal">₹500.00</strong>
+            </div>
+          </div>
+
+          <div class="bill-total">
+            <span>Illustrative total</span>
+            <strong id="grandTotal">₹553.00</strong>
+          </div>
+
+          <div class="savings-note" id="feeNote">
+            Delivery fee: ₹53.00. This calculator illustrates the proposed formula only; it does not compare actual delivery prices or calculate rider earnings.
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PILOT STRATEGY -->
+
+    <section class="section" id="pilot">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">What comes next</span>
+          <h2>Move from a campus demo to a controlled pilot.</h2>
+          <p>
+            The next stage is not simply to add features. It is to test whether multi-restaurant batching creates measurable value without compromising food quality, delivery-partner experience or operational reliability.
+          </p>
+        </div>
+
+        <div class="pilot-grid">
+
+          <article class="pilot-card dark">
+            <h3>Measure the right outcomes</h3>
+
+            <p>
+              These are proposed pilot metrics, not results achieved by the current prototype.
+            </p>
+
+            <div class="metric-list">
+
+              <div>
+                <b>Adoption</b>
+                <small>Share of eligible campus orders using multi-restaurant baskets</small>
+              </div>
+
+              <div>
+                <b>Value</b>
+                <small>Customer fee and total-cost comparison against separate orders</small>
+              </div>
+
+              <div>
+                <b>Operations</b>
+                <small>Pickup time, total journey time and detour distance</small>
+              </div>
+
+              <div>
+                <b>Quality</b>
+                <small>Food temperature/condition feedback and on-time completion</small>
+              </div>
+
+            </div>
+          </article>
+
+          <article class="pilot-card">
+            <h3>Build the production foundations</h3>
+
+            <p>
+              A real-world deployment would require reliable data, dispatch coordination and clear operating rules.
+            </p>
+
+            <div class="pilot-list">
+
+              <div>
+                <i>✓</i>
+                <span>Road-network routing and live traffic-aware ETAs</span>
+              </div>
+
+              <div>
+                <i>✓</i>
+                <span>Restaurant order acceptance and kitchen-ready signals</span>
+              </div>
+
+              <div>
+                <i>✓</i>
+                <span>Delivery-partner availability, workload and fair payout design</span>
+              </div>
+
+              <div>
+                <i>✓</i>
+                <span>Food safety, packaging and maximum holding-time constraints</span>
+              </div>
+
+              <div>
+                <i>✓</i>
+                <span>Controlled campus trials with consent-based student feedback</span>
+              </div>
+
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY AND LIMITATIONS -->
+
+    <section class="container build-section" aria-label="Technology and current scope">
+
+      <div class="build-panel">
+
+        <div class="build-half">
+          <h3>Prototype technology</h3>
+
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Streamlit</span>
+            <span>Folium</span>
+            <span>Streamlit-Folium</span>
+            <span>Streamlit-Autorefresh</span>
+            <span>GitHub</span>
+            <span>Streamlit Community Cloud</span>
+          </div>
+        </div>
+
+        <div class="build-half">
+          <h3>Scope and limitations</h3>
+
+          <ul>
+            <li>Sample restaurants, menus, coordinates and preparation times are used.</li>
+            <li>Distance calculations are illustrative straight-line estimates, not road distances.</li>
+            <li>Rider movement and preparation statuses are simulated; no live GPS or kitchen integration exists.</li>
+            <li>Restaurant and delivery-partner dashboard views are placeholders in this version.</li>
+            <li>No real payment, restaurant order or delivery dispatch is initiated.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+      <div class="container cta-inner">
+
+        <div>
+          <h2>See how one basket can bring different cravings together.</h2>
+          <p>Explore the RouteBasket demonstration built for Swiggy Food for Thought 2.0.</p>
+        </div>
+
+        <a class="button" href="https://routebasket-g3k5mvlsuaig3vzsn6rrb9.streamlit.app/" target="_blank" rel="noopener noreferrer">
+          Launch the prototype
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-inner">
+
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark">R</span>
+            RouteBasket
+          </a>
+
+          <div class="footer-copy">
+            A coordinated multi-restaurant food delivery concept<br/>
+            Developed as an IIT Patna prototype.
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#challenge">The challenge</a>
+          <a href="#intelligence">Route intelligence</a>
+          <a href="#economics">Pricing model</a>
+          <a href="https://github.com/kx-debug/RouteBasket" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://routebasket-g3k5mvlsuaig3vzsn6rrb9.streamlit.app/" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+        </div>
+
+      </div>
+
+      <div class="footer-disclaimer">
+        RouteBasket is an independent student prototype and is not an official Swiggy product. Restaurant data, locations, fees and preparation times are illustrative. The demonstration does not process payments, place real restaurant orders or dispatch delivery partners. Any production deployment would require technical, operational, safety and commercial validation.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+
+    // Interactive illustrative fee calculator
+
+    const stopsRange = document.getElementById('stopsRange');
+    const detourRange = document.getElementById('detourRange');
+    const subtotalRange = document.getElementById('subtotalRange');
+
+    const money = value => new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(value);
+
+
+    function updateCalculator() {
+
+      const stops = Number(stopsRange.value);
+      const detour = Number(detourRange.value);
+      const subtotal = Number(subtotalRange.value);
+
+      const base = stops > 0 ? 25 : 0;
+      const extraStops = Math.max(0, stops - 1) * 8;
+      const detourCharge = detour * 10;
+
+      const delivery = base + extraStops + detourCharge;
+      const total = subtotal + delivery;
+
+
+      document.getElementById('stopsValue').textContent =
+        `${stops} ${stops === 1 ? 'stop' : 'stops'}`;
+
+      document.getElementById('detourValue').textContent =
+        `${detour.toFixed(1)} km`;
+
+      document.getElementById('subtotalValue').textContent =
+        money(subtotal).replace('.00', '');
+
+      document.getElementById('baseFee').textContent =
+        money(base);
+
+      document.getElementById('stopFee').textContent =
+        money(extraStops);
+
+      document.getElementById('detourFee').textContent =
+        money(detourCharge);
+
+      document.getElementById('foodSubtotal').textContent =
+        money(subtotal);
+
+      document.getElementById('grandTotal').textContent =
+        money(total);
+
+      document.getElementById('feeNote').textContent =
+        `Illustrative delivery fee: ${money(delivery)}. This is a proposed fee formula only; it does not compare actual delivery prices or calculate rider earnings.`;
+    }
+
+
+    [stopsRange, detourRange, subtotalRange].forEach(input => {
+      input.addEventListener('input', updateCalculator);
+    });
+
+    updateCalculator();
+
+  </script>
+
+</body>
+</html>

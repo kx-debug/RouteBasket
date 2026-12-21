@@ -1,7 +1,7 @@
 
 import streamlit as st
 from datetime import datetime
-#import folium
+import folium
 from streamlit_folium import st_folium
 from streamlit_autorefresh import st_autorefresh
 import math

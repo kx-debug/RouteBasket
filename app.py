@@ -1060,7 +1060,7 @@ with nav_left:
         '<div class="rb-tagline">'
         'Different cravings. Different restaurants. '
         'One delivery journey.<br>'
-        '<em>Note: If you are not able to see text, try changing theme to dark/light by clicking three dots (⋮) at upper right corner<em>'
+        '<em>Note: If you are not able to see text properly, try changing theme to dark/light by clicking three dots (⋮) at upper right corner<em>'
         '</div>',
         unsafe_allow_html=True,
     )

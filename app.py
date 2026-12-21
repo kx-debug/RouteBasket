@@ -1059,8 +1059,8 @@ with nav_left:
     st.markdown(
         '<div class="rb-tagline">'
         'Different cravings. Different restaurants. '
-        'One delivery journey.'/n
-        '*Note: If you are not able to see text try changing theme to dark/white by clicking three dots (⋮) at upper right corner'
+        'One delivery journey.'
+        '<em>Note: If you are not able to see text try changing theme to dark/white by clicking three dots (⋮) at upper right corner<em>'
         '</div>',
         unsafe_allow_html=True,
     )
